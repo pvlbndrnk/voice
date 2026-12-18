@@ -13,7 +13,7 @@
                     "order": 1,
                     "title": null,
                     "text": "ОООО",
-                    "duration_seconds": 120,
+                    "duration_seconds": 60,
                     "repetitions": null,
                     "frequency": {
                         "type": "daily"
@@ -26,7 +26,7 @@
                     "order": 2,
                     "title": null,
                     "text": "МИ МЭ МА МО МУ",
-                    "duration_seconds": 120,
+                    "duration_seconds": 60,
                     "repetitions": null,
                     "frequency": {
                         "type": "daily"
@@ -39,7 +39,7 @@
                     "order": 3,
                     "title": null,
                     "text": "Мама меду нам молока бы нам",
-                    "duration_seconds": 120,
+                    "duration_seconds": 60,
                     "repetitions": null,
                     "frequency": {
                         "type": "every_other_day"

@@ -4,8 +4,31 @@
     {
       "name": "voice-preview",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["vite", "preview", "--port", "4173", "--strictPort"],
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--port",
+        "4173",
+        "--strictPort"
+      ],
       "port": 4173
+    },
+    {
+      "name": "voice-preview-pages",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--port",
+        "4174",
+        "--strictPort",
+        "--bypass-lock"
+      ],
+      "env": {
+        "BASE_PATH": "/voice/"
+      },
+      "port": 4174,
+      "url": "http://localhost:4174"
     }
   ]
 }

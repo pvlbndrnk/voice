@@ -4,7 +4,16 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 import { AUDIO_CACHE, PROGRAM_CACHE } from './src/config.ts';
 
+// Public path the app is served from: "/" by default, "/<repo>/" for a GitHub Pages project site.
+const base = normalizeBase(process.env.BASE_PATH);
+
+function normalizeBase(value: string | undefined): string {
+  if (!value || value === '/') return '/';
+  return `/${value.replace(/^\/+|\/+$/g, '')}/`;
+}
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -16,8 +25,9 @@ export default defineConfig({
         short_name: 'Голос',
         description: 'Ежедневная тренировка голоса: тембр, артикуляция, дикция',
         lang: 'ru',
-        start_url: '/',
-        scope: '/',
+        id: base,
+        start_url: base,
+        scope: base,
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#f6f4ef',
@@ -30,7 +40,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
@@ -43,7 +53,7 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: ({ url }) => url.pathname.startsWith('/audio/'),
+            urlPattern: ({ url }) => url.pathname.includes('/audio/'),
             handler: 'CacheFirst',
             options: {
               cacheName: AUDIO_CACHE,

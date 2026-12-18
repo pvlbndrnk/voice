@@ -14,6 +14,22 @@ npm run preview    # serve the build (service worker and offline mode only work 
 
 To install on a phone, `dist/` has to be served over HTTPS (any static hosting works). The PWA icons are generated with `npm run icons`.
 
+## Publishing to GitHub Pages
+
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) runs on every push to `main`: it runs the tests, builds the app and publishes `dist/` to Pages. The base path is set automatically: `/<repo>/` for a project repository, `/` for a `<user>.github.io` repository.
+
+One-time setup:
+1. Create a repository on GitHub and push the code to it.
+2. In the repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+
+A couple of minutes after a push the app is available at `https://<user>.github.io/<repo>/`. On the free plan Pages works only for public repositories, so the code and the exercise program are visible to everyone. Workout history is not published: it stays in each browser.
+
+To build locally with the same path:
+
+```bash
+BASE_PATH=/voice/ npm run build && BASE_PATH=/voice/ npm run preview
+```
+
 ## Exercise program
 
 The source of data is [public/program.json](public/program.json). To update the program, replace this file and deploy. The number of blocks and exercises is not fixed in code anywhere.
