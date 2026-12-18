@@ -548,6 +548,7 @@ button {
 }
 
 .blocks > *,
+.exercise-list > li,
 .stats__layout > *,
 .exercise__layout > *,
 .day-details > *,
