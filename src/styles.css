@@ -1236,6 +1236,27 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 480px) {
+  .day-details__stats {
+    grid-template-columns: repeat(3, auto);
+    gap: 6px;
+  }
+
+  .day-details__stats div {
+    padding: 10px 8px;
+  }
+
+  .day-details__stats dt {
+    font-size: clamp(0.6rem, 3.1vw, 0.78rem);
+  }
+}
+
+@media (max-width: 340px) {
+  .day-details__stats div {
+    padding: 10px 5px;
+  }
+}
+
 .day-details__blocks {
   display: grid;
   gap: 22px;
