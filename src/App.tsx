@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Icon } from './components/ui';
 import { ExerciseScreen } from './screens/ExerciseScreen';
 import { FinishScreen } from './screens/FinishScreen';
+import { LibraryScreen, libraryRowId } from './screens/LibraryScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { StatsScreen } from './screens/StatsScreen';
 import { TodayScreen } from './screens/TodayScreen';
@@ -9,14 +10,15 @@ import { useAppState } from './state/AppContext';
 import { applyUpdate, dismissUpdate, usePwa } from './state/pwa';
 import { routeHref, useRoute, type Route } from './state/router';
 
-const TABS: { name: 'today' | 'stats' | 'settings'; label: string; icon: 'today' | 'stats' | 'settings' }[] = [
+const TABS: { name: 'today' | 'library' | 'stats' | 'settings'; label: string; icon: 'today' | 'library' | 'stats' | 'settings' }[] = [
   { name: 'today', label: 'Тренировка', icon: 'today' },
+  { name: 'library', label: 'Упражнения', icon: 'library' },
   { name: 'stats', label: 'Статистика', icon: 'stats' },
   { name: 'settings', label: 'Настройки', icon: 'settings' },
 ];
 
 function activeTab(route: Route) {
-  if (route.name === 'stats' || route.name === 'settings') return route.name;
+  if (route.name === 'library' || route.name === 'stats' || route.name === 'settings') return route.name;
   return 'today';
 }
 
@@ -25,11 +27,18 @@ export function App() {
   const route = useRoute();
   const pwa = usePwa();
   const tab = activeTab(route);
-  const focusMode = route.name === 'exercise';
+  const exerciseId = route.name === 'exercise' || route.name === 'library' ? route.id : undefined;
+  const focusMode = exerciseId !== undefined;
+  const previousRoute = useRef(route);
 
   useEffect(() => {
+    const prev = previousRoute.current;
+    previousRoute.current = route;
     window.scrollTo(0, 0);
-  }, [route.name, route.name === 'exercise' ? route.id : null]);
+    if (route.name === 'library' && !route.id && prev.name === 'library' && prev.id) {
+      document.getElementById(libraryRowId(prev.id))?.scrollIntoView({ block: 'center' });
+    }
+  }, [route.name, exerciseId]);
 
   return (
     <div className={`app${focusMode ? ' app--focus' : ''}`}>
@@ -97,6 +106,8 @@ function Screen({ route }: { route: Route }) {
       return <ExerciseScreen key={route.id} id={route.id} />;
     case 'done':
       return <FinishScreen />;
+    case 'library':
+      return <LibraryScreen id={route.id} />;
     case 'stats':
       return <StatsScreen date={route.date} />;
     case 'settings':

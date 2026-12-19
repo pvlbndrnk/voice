@@ -16,17 +16,26 @@ export function isScheduled(exercise: Pick<Exercise, 'number' | 'frequency'>, pr
 
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
 
-export function planForDate(program: Program, programStart: DateKey, date: DateKey): PlannedBlock[] {
+function buildPlan(program: Program, include: (exercise: Exercise) => boolean): PlannedBlock[] {
   const result: PlannedBlock[] = [];
   for (const block of [...program.blocks].sort(byOrder)) {
     const meta = { id: block.id, name: block.name, order: block.order };
     const items: PlannedExercise[] = [...block.exercises]
       .sort(byOrder)
-      .filter((exercise) => isScheduled(exercise, programStart, date))
+      .filter(include)
       .map((exercise, i) => ({ block: meta, exercise, position: i + 1 }));
     if (items.length > 0) result.push({ block: meta, items });
   }
   return result;
+}
+
+export function planForDate(program: Program, programStart: DateKey, date: DateKey): PlannedBlock[] {
+  return buildPlan(program, (exercise) => isScheduled(exercise, programStart, date));
+}
+
+/** Every exercise of the program regardless of schedule. */
+export function fullPlan(program: Program): PlannedBlock[] {
+  return buildPlan(program, () => true);
 }
 
 export function flattenPlan(plan: PlannedBlock[]): PlannedExercise[] {

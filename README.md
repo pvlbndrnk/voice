@@ -54,7 +54,7 @@ src/
     program.ts     JSON validation, schema migrations, content hash
   db/              IndexedDB (idb): db.ts (schema and migrations), repo.ts, backup.ts
   state/           AppContext (program + today), hash router, PWA registration
-  screens/         Today, Exercise, Finish, Stats, Settings
+  screens/         Today, Exercise, Finish, Library (read-only list of all exercises), Stats, Settings
   components/      Countdown, AudioPlayer, UI elements
 ```
 

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { addDays, daysBetween, isDateKey, toDateKey, weekdayMondayFirst } from './date';
 import { validateProgram } from './program';
-import { flattenPlan, isScheduled, planForDate, revisionForDate } from './schedule';
+import { flattenPlan, fullPlan, isScheduled, planForDate, revisionForDate } from './schedule';
 import type { Exercise, Program, ProgramRevision } from './types';
 
 const ex = (id: string, number: number, order: number, type: Exercise['frequency']['type']): Exercise => ({
@@ -162,5 +162,23 @@ describe('revisionForDate', () => {
     expect(revisionForDate(revs, '2026-12-14')?.seq).toBe(3);
     expect(revisionForDate(revs, '2026-12-20')?.seq).toBe(4);
     expect(revisionForDate(revs, '2026-11-01')?.seq).toBe(1);
+  });
+});
+
+describe('fullPlan', () => {
+  it('lists every exercise in display order regardless of schedule', () => {
+    const program: Program = {
+      schema_version: '1.0',
+      program_version: '1',
+      blocks: [
+        { id: 'b', name: 'B', order: 2, exercises: [ex('b1', 1, 1, 'every_other_day')] },
+        { id: 'a', name: 'A', order: 1, exercises: [ex('a2', 2, 2, 'every_other_day'), ex('a1', 1, 1, 'daily')] },
+      ],
+    };
+    expect(flattenPlan(fullPlan(program)).map((p) => [p.exercise.id, p.position])).toEqual([
+      ['a1', 1],
+      ['a2', 2],
+      ['b1', 1],
+    ]);
   });
 });

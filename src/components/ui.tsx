@@ -75,10 +75,11 @@ export function ProgressRing({ value, size = 64, children }: { value: number; si
   );
 }
 
-type IconName = 'today' | 'stats' | 'settings' | 'back' | 'play' | 'pause' | 'restart' | 'skip' | 'check' | 'chevron-left' | 'chevron-right' | 'chevrons-left' | 'chevrons-right' | 'download' | 'upload';
+type IconName = 'today' | 'library' | 'stats' | 'settings' | 'back' | 'play' | 'pause' | 'restart' | 'skip' | 'check' | 'chevron-left' | 'chevron-right' | 'chevrons-left' | 'chevrons-right' | 'download' | 'upload';
 
 const PATHS: Record<IconName, ReactNode> = {
   today: <path d="M5 6h14M5 12h14M5 18h9" />,
+  library: <path d="M12 7v13M12 7c-1.8-1.6-4.3-2.2-8-2v13c3.7-.2 6.2.4 8 2 1.8-1.6 4.3-2.2 8-2V5c-3.7-.2-6.2.4-8 2z" />,
   stats: (
     <>
       <rect x="4" y="5" width="16" height="15" rx="3" />

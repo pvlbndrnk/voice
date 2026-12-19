@@ -4,6 +4,7 @@ export type Route =
   | { name: 'today' }
   | { name: 'exercise'; id: string }
   | { name: 'done' }
+  | { name: 'library'; id?: string }
   | { name: 'stats'; date?: string }
   | { name: 'settings' };
 
@@ -14,6 +15,8 @@ export function parseHash(hash: string): Route {
       return parts[1] ? { name: 'exercise', id: parts[1] } : { name: 'today' };
     case 'done':
       return { name: 'done' };
+    case 'library':
+      return { name: 'library', id: parts[1] };
     case 'stats':
       return { name: 'stats', date: parts[1] };
     case 'settings':
@@ -31,6 +34,8 @@ export function routeHref(route: Route): string {
       return `#/exercise/${encodeURIComponent(route.id)}`;
     case 'done':
       return '#/done';
+    case 'library':
+      return route.id ? `#/library/${encodeURIComponent(route.id)}` : '#/library';
     case 'stats':
       return route.date ? `#/stats/${route.date}` : '#/stats';
     case 'settings':
