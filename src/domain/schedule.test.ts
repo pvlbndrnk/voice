@@ -137,10 +137,10 @@ describe('planForDate', () => {
     expect(ids(d2)).not.toContain('timbre-03');
     expect(ids(d1)).toContain('diction-13');
     expect(ids(d2)).toContain('diction-12');
-    expect(d1.map((b) => b.block.id)).toEqual(['timbre', 'articulation', 'diction']);
+    expect(d1.map((b) => b.block.id)).toEqual(['timbre', 'articulation', 'diction', 'dutch']);
     // 2 daily timbre + 5 daily articulation + 2 daily diction + alternating ones
-    expect(ids(d1).length).toBe(2 + 1 + 5 + 2 + 6);
-    expect(ids(d2).length).toBe(2 + 1 + 5 + 2 + 5);
+    expect(ids(d1).length).toBe(2 + 1 + 5 + 2 + 6 + 25);
+    expect(ids(d2).length).toBe(2 + 1 + 5 + 2 + 5 + 24);
   });
 });
 

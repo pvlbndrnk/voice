@@ -308,6 +308,797 @@
                     "audio": null
                 }
             ]
+        },
+        {
+            "id": "dutch",
+            "name": "Нидерландский",
+            "order": 4,
+            "exercises": [
+                {
+                    "id": "dutch-00",
+                    "number": 1,
+                    "order": 0,
+                    "title": "[ǝ]",
+                    "text": "ǝ, ǝ, ǝ, ǝ, een, een, een, een, een boek, een pen, een dak, een stoel, een glas, een rok, de, de, de, de, de, de pen, de stad, de winkel, de trein, de hond, het [ǝt]: in het centrum, op het dak, voor het huis, naar het meisje, met het kind, van het Oosten, winkel, tafel, geven, lezen, nemen, eten, vergeten, bedenken.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/0_Opname_0_ǝ.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-01",
+                    "number": 2,
+                    "order": 1,
+                    "title": "[m]",
+                    "text": "m, m, m, m, m, Maas, maan, muur, meer, moer, maar, mens, man, man, mok, mol, lam, mier, maal, min, menen, nemen, meneer, Mokum, niemand, mogen, minder, mager, mond, matroos, matras, mantel, moeder, Maasdam.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/1_Opname_1_m.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-02",
+                    "number": 3,
+                    "order": 2,
+                    "title": "[n]",
+                    "text": "n, n, n, n, n, naam, non, neer, nacht, nee, naar, dan, noot, nood, nest, naast, nul, negen, nier, knoop, nu, niks, knaller, knakworst, Nederland, nemen, snoer, volgens, Noord, knorren, naakt, kneden, spannend, snappen, niemand.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/2_Opname_2_n.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-03",
+                    "number": 4,
+                    "order": 3,
+                    "title": "[b], [p]",
+                    "text": "B, b, b, b, b, p, p, p, p, p, pot, bos, bad, poes, pak, baan, been, pen, peer, bak, bont, beer, eb, lab, poot, boos, band, piek, praten, bakken, binden, betalen, pinnen, bespreken, pakken, klappen, stappen, bonen, geprikt, beneden, paling, spoelen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/3_Opname_3_b,p.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-04",
+                    "number": 5,
+                    "order": 4,
+                    "title": "[f], [j], [w], [k]",
+                    "text": "f, f, f, f, f, j, j, j, j, j, w, w, w, w, w, fiets, flat, fret, fel, fokken, jaar, ja, januari, Jan, joker, wat, waar, wie, weer, woede, wens, wennen, kaak, kaas, keer, knie, kan, bak, spreken, kwal, juni, Julia, falen, fabel, faalangst, week, wond, zwaan, zwerver, fuut, kriek, kelder, koeling, kat.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/4_Opname_4_f,j,w,k.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-05",
+                    "number": 6,
+                    "order": 5,
+                    "title": "[d]",
+                    "text": "d, d, d, d, d, dag, donker, daar, dragen, onder, wonder, dertien, drie, dik, dons, woede, binden, beneden, doos, dak, duur, dalen, Van Dale, dom, bedekken, deken, doorn, ding, dringend, droog, bedoeling, doel, denken, dragen, drinken, verdienen, dat.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/5_Opname _5_d.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-06",
+                    "number": 7,
+                    "order": 6,
+                    "title": "[t]",
+                    "text": "t, t, t, t, t, taak, teen, tik, tot, toen, tien, dat, wat, gat, dertien, wand, want, bont, pond, pad, glad, teken, triest, eend, wand, wond, tik, taak, tak, staan, ton, stom, taart, starten, temmen, tam, ochtend, staan, bod, bot, tor, toren, traag, triest, toen, traag, vindt, hield.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/6_Opname_6_t.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-07",
+                    "number": 8,
+                    "order": 7,
+                    "title": "[l] – [L]",
+                    "text": "l, l, l, l – L, L, L, L, l, l, l, l – L, L, L, L, l – L, l – L, l – L, l – L, lopen, laars, bal, bol, maal, bel, bellen, tellen, leuk, laat, lekker, laat, dol, mol, wortel, bal, ballen, lam, leeg, beleggen, verlegen, knallen, lopen, liegen, dalen, tol, lol, leden, lied, leuk, last, kleding, klaar, pollen, pols, polder, naald, vertellen, leer, laks.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/7_Opname_7_L, l.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-08",
+                    "number": 9,
+                    "order": 8,
+                    "title": "[ng]",
+                    "text": "Ng, ng, ng, ng, ng, bang, sprongen, tong, zingen, springen, slang, slinger, ding, bediening, tering, bieding, lang, bang, woning, koning, Groningen, dingen, mengen, slang, verlangen, kleding, gezang, aanbieding, angst, vangen, vangst.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/8_Opname_8_ng.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-09",
+                    "number": 10,
+                    "order": 9,
+                    "title": "[nk]",
+                    "text": "nk, nk, nk, nk, nk, Henk, bank, dank, slank, stinken, stank, pronk, vonk, donker, vinken, venkel, enkel, zinken, krinkel, klinken, drinken, dronken.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/9_Opname_9_nk.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-10",
+                    "number": 11,
+                    "order": 10,
+                    "title": "[g/ch]",
+                    "text": "g, g, g, g, g, gat, gaan, Geert, groen, dag, doeg, gegaan, goed, begin, beginnen, gek, Gooi, ganzen, glas, gegaarde, nacht, lachen, laag, klagen, klacht, gisteren, geel, plagen, plicht, jacht, nog, gelach, traag, genoeg, big, jegens, grof, grint, gaar, gans, geluk, gevoel, gokken, smachten.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/10_Opname_10_g, ch.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-11a",
+                    "number": 12,
+                    "order": 11,
+                    "title": "[r]",
+                    "text": "r, r, r, r, r, ras, raar, groen, drie, maar, waar, gitaar, park, merk, werk, bedrag, rok, groot, gehoor, daar, waar, drie, bedrogen, rekenen, roven, breken, weer, horen, laars, leren, raden, kras, kring, vreten, vertellen, hars, vertalen, varen, knorren, boren.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/11_Opname _11(a)_ r.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-11b",
+                    "number": 13,
+                    "order": 12,
+                    "title": "[r]",
+                    "text": "r, r, r, r, r, ras, raar, groen, drie, maar, waar, gitaar, park, merk, werk, bedrag, rok, groot, gehoor, daar, waar, drie, bedrogen, rekenen, roven, breken, weer, horen, laars, leren, raden, kras, kring, vreten, vertellen, hars, vertalen, varen, knorren, boren.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/11_Opname_11(b)_r.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-12",
+                    "number": 14,
+                    "order": 13,
+                    "title": "[h]",
+                    "text": "h, h, h, h, h, hal, heel, hé, hoor, hel, halen, hier, hals, haten, hond, het, heel, hoeven, haar, heer, heks, haten, Henk, horen, verharen, hoek, hakken, haak, hoes, hand, hikken, hars, hinderen, haast, haan, her, heer, hol, holen, hek, hekel, hem, hypocriet, hommel, helm, herder.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/12_Opname_12_h.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-13",
+                    "number": 15,
+                    "order": 14,
+                    "title": "[g] – [h]",
+                    "text": "gehoor, geheel, hek, gek, hakken, ganzen, hagedis, hagel, lachen, behalen, heg, haar – gaar, geeft – heeft, heel – geel, gokken – hokken, ginder – hinder, Hans – gans, gal – hal, geheten – gegeten, haten – gaten, gehad, gehoor, geheel, gehakt, Den Haag, herkregen, geheugen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/13_Opname_13_g-h.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-14",
+                    "number": 16,
+                    "order": 15,
+                    "title": "[z]",
+                    "text": "z, z, z, z, z, zacht, zak, zegen, zes, zeven, zwaar, lezen, genezen, laarzen, kazen, zon, zoon, zeker, vrezen, zweren, zwaard, rozen, blozen, vriezen, zingen, benzine, zo, zelden, zink, zondag, Zweden, zwaan, zweten, adviezen, zaak, zonde, plezier, zat, zwager.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/14_Opname_14_z.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-15",
+                    "number": 17,
+                    "order": 16,
+                    "title": "[s]",
+                    "text": "s, s, s, s, s, sok, kaas, Nederlands, Russisch, Italiaans, Spaans, soms, kaars, lossen, tassen, krassen, bossen, bussen, straks, Schiphol, Schiedam, sissen, soep, slopen, kussen, klus, klaas, Soest, sap, pesten, post, afspraak, jas, tafels, wafels, kussens, minstens, minst, haas, [s-ch-r] – [s-r]: schrijven, schroef, schrikken, verschrikkelijk, herschrijven, schrobben, schroom, schrok.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/15_Opname_15_s,schr.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-16",
+                    "number": 18,
+                    "order": 17,
+                    "title": "[z] – [s]",
+                    "text": "z, z, z, z, z, s, s, s, s, s, z – s, z – s, z – s, s – z, s – z, s – z, zwak, das, soep, zeer, zingen, zwaar, sap, salon, station, blaas, Russisch, les, zwart, lezen, grenzen, lezen, lossen, oplossen, zus, plus, zak, Sinterklaas, Nederlands, Spaans, Zweeds, zoons.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/16_Opname_16_z-s.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-17",
+                    "number": 19,
+                    "order": 18,
+                    "title": "[v]",
+                    "text": "v, v, v, v, v, v, vies, vaak, veer, veel, vuur, vlag, vonk, verf, vat, vis, verven, dreven, varen, geven, vezel, vinken, gevonden, vangen, vinger, vondst, geven, neven, vreten, vergeten, vallen, ongeveer, bederven, voortaan, vlek, vertrekken, versterken.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/17_Opname_17_v.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-18",
+                    "number": 20,
+                    "order": 19,
+                    "title": "[v] – [w]",
+                    "text": "wet – vet, wat – vat, varen – waren, weer – veer, voort – woord, volk – wolk, vond – wond, vinden – winden, vraag – wraak, vaas – waas, werven – verven, wegen – vergen, weten – vreten, verwerken, voorwerp, zwerven, verwennen, verzwegen, verwerken, verwoesten.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/18_Opname_18_v-w.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-19",
+                    "number": 21,
+                    "order": 20,
+                    "title": "[v] – [w] – [f]",
+                    "text": "v – w, v – w, v – w, v – f, v – f, v – f, f – v, f – v, f – v, w – v, w – v, w – v, vet – wet, fokken – wokken, wekker – vlekken, watten – vatten, fluit – vuil, vaak – waken, vlaggen – flappen, verder – werden, fel – vel – wel, vies – fiets – wieg, vonk – fonds – wonder, wakker – vakken – fakkel, wokken – fokken – vorken, Febo – veter – weder.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/19_Opname_19_v-w-f.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-20",
+                    "number": 22,
+                    "order": 21,
+                    "title": "[aa]",
+                    "text": "Aa, aa, aa, aa, aa, aa, aa, aa, maar, gaan, maken, Klaas, mager, vaak, graag, samen, ramen, baan, sta, lade, kater, banaan, aan, klaar, waar, gevaar, paren, staren, tsaar, smaak, zagen, klagen, gaar, zwaar, laars, ga, lade, staaf, raken, traag, zaal, staan, kraan, zwaan, daken, paden, begraven, herhalen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/20_Opname_20_aa.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-21",
+                    "number": 23,
+                    "order": 22,
+                    "title": "[a]",
+                    "text": "A, a, a, a, a, man, angst, kat, bak, pakken, mannen, slank, gang, kan, want, band, wand, kant, tas, gras, van, wat, dat, gans, Hans, gal, hal, hamster, bars, lamp, bakken, bal, smal, tassen, wassen, snappen, dak, strak, stad, hal, vallen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/21_Opname_21_a.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-22",
+                    "number": 24,
+                    "order": 23,
+                    "title": "[a] – [aa]",
+                    "text": "man – maan, pand – paren, hand – haan, was – waas, vast – vaas, dak – daken, glas – glazen, gat – gaten, hak – haak, gas – gaas, tak – taak, vak – vaak, zak – zaak, raam – ram, slappe – slapen, dam – dame, jacht – jagen, klacht – klagen, maak – mag, maart – Mars, jas – haas, zakken – zaken, kwak – kwaad, palm – paal, paling – pal, allemaal.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/22_Opname_22_a-aa.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-23",
+                    "number": 25,
+                    "order": 24,
+                    "title": "[o]",
+                    "text": "dom, kom, krom, pond, hond, bok, lokken, trokken, mopperen, hongeren, ons, dons, fokken, lok, norm, gokken, hok, honderd, borst, vond, bom, gom, stom, wagon, begon, pompen, klompen, schoppen, stoppen, barok, rokken, rond, blond, pond, pot, vocht, grot, lomp, onder, ons, ochtend, dokter, doctor, bedorven.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/23_Opname_23_o.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-24",
+                    "number": 26,
+                    "order": 25,
+                    "title": "[oo]",
+                    "text": "boven, geloven, boot, oom, ook, voor, boot, wonen, geloven, rood, brood, horen, boren, toren, koor, door, nood, groot, koken, boos, boom, Oost, proost, ogen, smoor, doos, troosten, oogst, vlogen, dromen, stroom, loom, toom, overtoom, oven, geloven, betoveren, bedrogen, vermogen, inkomen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/24_Opname_oo-o.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-25",
+                    "number": 27,
+                    "order": 26,
+                    "title": "[oo] – [o]",
+                    "text": "oo – o, oo – o, oo – o, oo – o, o – oo, o – oo, o – oo, o – oo, boden – bod, pot – poot, rot – rood, grot – groot, boot – bot, bonen – bonnen, doof – doffe, bos – boos, roze – roos, tros – troost, bedrog – bedrogen, bossen – boze, koop – kop, toon – ton, kort – koorts, modder – mode, ook, soms, donker, doof, geloof, golf, grond, Groningen, belonen, koning, bod, sok, honing.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/25_Opname_25_oo-o.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-26",
+                    "number": 28,
+                    "order": 27,
+                    "title": "[e]",
+                    "text": "e, e, e, e, het, heks, met, les, pet, gek, bek, spek, grens, klem, tekst, beste, ekster, venster, lekker, werken, zeggen, zetten, wensen, mensen, trekken, dempen, vlekken, bestek, verven, grenzen, drempel, bedenken, vertrekken, versterken, bederven.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/26_Opname_26_e.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-27",
+                    "number": 29,
+                    "order": 28,
+                    "title": "[ee]",
+                    "text": "ee, ee, ee, ee, zee, zeer, meer, weer, sfeer, veer, kreeft, keken, peer, peren, weten, meten, eten, geven, keren, zweren, heten, leren, meneer, studeren, ongeveer, wanneer, onweer, gezeten, vergeten, feliciteren, doseren, ongeveer, hypnotiseren, stelen, panelen, gegeven, vergeten, vergeven, gereden.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/27_Opname_27_ee.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-28",
+                    "number": 30,
+                    "order": 29,
+                    "title": "[e] – [ee]",
+                    "text": "e – ee, e – ee, e – ee, e – ee, ee – e, ee – e, ee – e, ee – e, hel – hele, hek – hekel, ver – veer, Ger – Geer, dek – deken, meten – metten, heb – heeft, het – heten, kreeft, meer, weer, ver, bek, kerel, studeer, beten, weten, denken, verven, verder, veen, vent, kennen, wennen, keren, stemmen, peren.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/28_Opname_28_e-ee.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-29",
+                    "number": 31,
+                    "order": 30,
+                    "title": "[oe]",
+                    "text": "oe, oe, oe, oe, groen, boer, snoer, broer, snoep, sloep, stoel, boel, hoes, poes, boek, hoek, bloem, loep, doek, koets, boete, moeder, schoen, noemen, zoenen, groente, roeren, groeten, droevig, bloemen, broeien, koekoek, kroepoek.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/29_Opname_29_oe.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-30",
+                    "number": 32,
+                    "order": 31,
+                    "title": "[ie]",
+                    "text": "ie, ie, ie, ie, fiets, ziek, vies, verliezen, bieden, hier, mier, bier, klier, drie, vies, vriezen, hier, dier, lief, niet, biet, ziek, stier, artiest, triest, kiezen, bieden, biet, niezen, liederen, niemand, muziek, portiek, gymnastiek.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/30_Opname_30_ie.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-31",
+                    "number": 33,
+                    "order": 32,
+                    "title": "[i]",
+                    "text": "i, i, i, i, ik, kip, dik, spin, ding, lint, prik, in, zin, inkt, pil, pils, pil, lip, lift, fris, spin, ding, kring, minister, lippenstift, pinnen, klinken, zitten, printen, stinken, drinken, likken, prikken, schrikken, gillen, bidden, trimmen, zingen, verzinnen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/31_Opname_31_i.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-32",
+                    "number": 34,
+                    "order": 33,
+                    "title": "[ie] – [i]",
+                    "text": "i – ie, i – ie, i – ie, i – ie, ie – i, ie – i, ie – i, ie – i, vis – vies, bid – biet, wit – wiet, pit – Piet, kiel – kil, kip – kiep, pik – piek, zingen – zielig, bidden – bieden, kist – kiezen, verlies – Lisse, lied – lid, liggen – liegen, lippen – liepen, pitten – Pieten, niezen – nissen, fris – vriezen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/32_Opname_32_ie-i.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-33",
+                    "number": 35,
+                    "order": 34,
+                    "title": "[eu] << ee",
+                    "text": "eu, eu, eu, eu, leugens, spreuk, reus, jeugd, jeuk, beuk, dreun, steun, peuter, kleuter, keuken, geheugen, verheugen, eur, eur, eur, eur, zeuren, geur, steur, kleur, deur, humeur, monteur, directeur, acteur, keuren, Euro, Europa.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/33_Opname_33_eu.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-34",
+                    "number": 36,
+                    "order": 35,
+                    "title": "[uu] << ie",
+                    "text": "uu, uu, uu, uu, nu, uur, duur, zuur, vuur, sturen, puur, natuur, muren, uniek, urine, buurt, humor, studie, glazuur, factuur, muziek, publiek, museum, huren, duren, versturen, vacature, bestuur, studeren, buurman, stuurman, stukadoor.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/34_Opname_34_uu.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-35",
+                    "number": 37,
+                    "order": 36,
+                    "title": "[u] << i",
+                    "text": "u, u, u, u, sukkel, mus, kussen, dun, geluk, brug, mug, stug, rug, brug, bus, dus, Puk, stuk, druk, lus, kruk, punt, tulp, munt, drugs, lusten, lukken, zuster, klussen, nummer, dubbel, vullen, kussens, gunnen, drummen, verrukken, structuur.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/35_Opname_35_u.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-36",
+                    "number": 38,
+                    "order": 37,
+                    "title": "uu – u",
+                    "text": "u – uu, u – uu, u – uu, u – uu, uu – u, uu – u, uu – u, uu – u, puur – punt, stuk – stukadoor, dubbel – dubieus, dun – duur, dus – duren, bus – buren, vuur – vullen, kus – kuur, zuur – zus, rug – rune, juf – jute, tule – tulpen, kunst – kubus.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/36_Opname_36_uu-u.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-37a",
+                    "number": 39,
+                    "order": 38,
+                    "title": "ui – [u – uu]",
+                    "text": "u – uu – ui, u – uu – ui, u – uu – ui, u – uu – ui, u, u, u, ui, u, u, u, ui, u, u, u, ui, ui, ui, ui, ui, ui, tuin, huis, uit, buiten, kruis, fluit, ruit, ruiken, buik, puist, juist, duinen, muis, uien, huilen, geluid, kuiken, bruin, kluis, duidelijk, suiker, lui, huid, kruiden, ruiken, kajuit, duizend, pruik, Zuid.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/37_Opname_37_(a)_ui.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-37b",
+                    "number": 40,
+                    "order": 39,
+                    "title": "[ei/ij] = [e + ie]",
+                    "text": "ei, ei, ei, ei, ij, ij, ij, ei, ij, ei, eieren, Leiden, blijven, lijken, kijken, ontbijten, krijt, mei, aanleiding, pijpleiding, eiland, IJmuiden, klein, blij, eigenlijk, schrijven, krijgen, eigen, mij, zijn, trein, meisje, IJsselmeer.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/37_Opname_37_(b)_ei_ij.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-38",
+                    "number": 41,
+                    "order": 40,
+                    "title": null,
+                    "text": "dij – dee, mei – mee, klei – klee, mijt – meet, krijt – kreeft, steel – steil, schrijven – schreven, drijven – dreven, duin – deun, buik – beuk, deuken – duiken, kreuk – kruik, keuken – kuiken, dijk – deuk, deuk – dijk, deur – duin, tuin – teut, muit – meuten, meuten – meten, keuken – kijken, kijken – kuiken, vijg – vuil, kuiken – keuken, lijken – luiken, luik – leuk, lijn – leen – leun – luim, meuten – muiten – mijten – meten, keuken – kuiken – keken – kijken, deun – duin – dijn – Deen, thee – teut – tijd – tuit.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/38_Opname _38_i-ee-ui-eu.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-39",
+                    "number": 42,
+                    "order": 41,
+                    "title": "[au] – [auw]",
+                    "text": "au, ou, auw, ouw, au, au, ou, ouw, augustus, blauw, gauw, mouwen, trouwen, kauwen, koud, houden, nou, goud, boekhouding, fout, vouwden, woud, vrouw, touw, dauw, auto.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/39_Opname_39_au-ou-auw-ouw.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-40",
+                    "number": 43,
+                    "order": 42,
+                    "title": "[uu – oe]",
+                    "text": "Uw, uw, uw, uw, uwe, uwe, uwe, uwe, uw, uw, uw, uw, uw, gruwelijk, duw, duwen, kluwen, zenuw, weduwe, sluw, ruw, uwe, spuwen, zwaluw.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/40_Opname_40_uw.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-41",
+                    "number": 44,
+                    "order": 43,
+                    "title": "[ie – oe]",
+                    "text": "ieuw, ieuw, ieuw, ieuw, nieuws, nieuwe, opnieuw, krieuwel, nieuw, benieuwd, kieuw, kieuwen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/41_Opname_41_ieuw.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-42",
+                    "number": 45,
+                    "order": 44,
+                    "title": "eeuw = [ee + oe]",
+                    "text": "Eeuw, eeuw, eeuw, eeuw, leeuw, sneeuwen, schreeuwen, meeuw, spreeuw, eeuwen, sneeuwpop, geeuw, meeuwen.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/42_Opname_42_eeuw.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-43",
+                    "number": 46,
+                    "order": 45,
+                    "title": "[aaie], [ooie], [oeie]",
+                    "text": "aai, aai, aai, aai, ooi, ooi, ooi, ooi, oei, oei, oei, oei, aaien, kraai, ooit, boei, loeien, waaien, waaier, mooi, moeilijk, saai, plooi, ’t Gooi, hooi, koeien, bloeien, knoeien.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/43_Opname_43_aai, ooi, oei.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-44",
+                    "number": 47,
+                    "order": 46,
+                    "title": "[ǝ]",
+                    "text": "ǝ, ǝ, ǝ, ǝ, een, een, een, een, een boek, een pen, een dak, een stoel, een glas, een rok, [ǝt]: in het centrum, op het dak, voor het huis, naar het meisje, met het kind, van het Oosten, onbeklemtoonde prefixen: vertrek, verrassing, vertellen, vergeten, gegeten, geluk, gebruik, gehad, belasting, bedrog, betalen, besturen, lijk: makkelijk, heerlijk, vrolijk, natuurlijk, verrukkelijk, moeilijk, -ig: aardig, droevig, geduldig, gelukkig, luchtig, treurig.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/44_Opname_44_sjwa.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-45",
+                    "number": 48,
+                    "order": 47,
+                    "title": "-sje, -tje, -rk, -lk",
+                    "text": "Meisje, lesje, mesje, korstje, kastje, ijsjes, sjouwen, onsje, petje, mannetje, bandje, hondje, Pietje, zitje, vogeltje, park, melk, kolk, balk, kwark, merk, berk, kerk.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/45_Opname_45_-sje, -tje, -rk, -lk.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                },
+                {
+                    "id": "dutch-46",
+                    "number": 49,
+                    "order": 48,
+                    "title": "Leenwoorden",
+                    "text": "Politie, justitie, munitie, vakantie, natie, interpunctie, scriptie, flat, tram, tank, plannen, logeren, garage, bagage, stage, percentage, chocola, champagne, chantage, charge.",
+                    "duration_seconds": null,
+                    "repetitions": 1,
+                    "frequency": {
+                        "type": "every_other_day"
+                    },
+                    "audio": {
+                        "src": "audio/46_Opname_46_leenwoorden.m4a",
+                        "mime_type": "audio/mp4"
+                    }
+                }
+            ]
         }
     ]
 }
