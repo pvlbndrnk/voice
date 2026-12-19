@@ -9,6 +9,7 @@ import { navigate, routeHref } from '../state/router';
 const FREQUENCY_LABEL: Record<FrequencyType, string> = {
   daily: 'Каждый день',
   every_other_day: 'Через день',
+  every_five_days: 'Раз в 5 дней',
 };
 
 export const libraryRowId = (exerciseId: string) => `library-${exerciseId}`;

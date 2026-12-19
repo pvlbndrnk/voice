@@ -9,6 +9,8 @@ export function isScheduled(exercise: Pick<Exercise, 'number' | 'frequency'>, pr
       return true;
     case 'every_other_day':
       return (daysSinceStart + exercise.number) % 2 === 1;
+    case 'every_five_days':
+      return daysSinceStart % 5 === (exercise.number - 1) % 5;
     default:
       return false;
   }

@@ -323,7 +323,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/0_Opname_0_ǝ.m4a",
@@ -339,7 +339,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/1_Opname_1_m.m4a",
@@ -355,7 +355,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/2_Opname_2_n.m4a",
@@ -371,7 +371,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/3_Opname_3_b,p.m4a",
@@ -387,7 +387,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/4_Opname_4_f,j,w,k.m4a",
@@ -403,7 +403,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/5_Opname _5_d.m4a",
@@ -419,7 +419,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/6_Opname_6_t.m4a",
@@ -435,7 +435,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/7_Opname_7_L, l.m4a",
@@ -451,7 +451,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/8_Opname_8_ng.m4a",
@@ -467,7 +467,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/9_Opname_9_nk.m4a",
@@ -483,7 +483,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/10_Opname_10_g, ch.m4a",
@@ -499,7 +499,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/11_Opname _11(a)_ r.m4a",
@@ -515,7 +515,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/11_Opname_11(b)_r.m4a",
@@ -531,7 +531,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/12_Opname_12_h.m4a",
@@ -547,7 +547,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/13_Opname_13_g-h.m4a",
@@ -563,7 +563,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/14_Opname_14_z.m4a",
@@ -579,7 +579,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/15_Opname_15_s,schr.m4a",
@@ -595,7 +595,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/16_Opname_16_z-s.m4a",
@@ -611,7 +611,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/17_Opname_17_v.m4a",
@@ -627,7 +627,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/18_Opname_18_v-w.m4a",
@@ -643,7 +643,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/19_Opname_19_v-w-f.m4a",
@@ -659,7 +659,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/20_Opname_20_aa.m4a",
@@ -675,7 +675,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/21_Opname_21_a.m4a",
@@ -691,7 +691,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/22_Opname_22_a-aa.m4a",
@@ -707,7 +707,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/23_Opname_23_o.m4a",
@@ -723,7 +723,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/24_Opname_oo-o.m4a",
@@ -739,7 +739,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/25_Opname_25_oo-o.m4a",
@@ -755,7 +755,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/26_Opname_26_e.m4a",
@@ -771,7 +771,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/27_Opname_27_ee.m4a",
@@ -787,7 +787,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/28_Opname_28_e-ee.m4a",
@@ -803,7 +803,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/29_Opname_29_oe.m4a",
@@ -819,7 +819,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/30_Opname_30_ie.m4a",
@@ -835,7 +835,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/31_Opname_31_i.m4a",
@@ -851,7 +851,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/32_Opname_32_ie-i.m4a",
@@ -867,7 +867,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/33_Opname_33_eu.m4a",
@@ -883,7 +883,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/34_Opname_34_uu.m4a",
@@ -899,7 +899,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/35_Opname_35_u.m4a",
@@ -915,7 +915,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/36_Opname_36_uu-u.m4a",
@@ -931,7 +931,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/37_Opname_37_(a)_ui.m4a",
@@ -947,7 +947,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/37_Opname_37_(b)_ei_ij.m4a",
@@ -963,7 +963,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/38_Opname _38_i-ee-ui-eu.m4a",
@@ -979,7 +979,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/39_Opname_39_au-ou-auw-ouw.m4a",
@@ -995,7 +995,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/40_Opname_40_uw.m4a",
@@ -1011,7 +1011,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/41_Opname_41_ieuw.m4a",
@@ -1027,7 +1027,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/42_Opname_42_eeuw.m4a",
@@ -1043,7 +1043,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/43_Opname_43_aai, ooi, oei.m4a",
@@ -1059,7 +1059,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/44_Opname_44_sjwa.m4a",
@@ -1075,7 +1075,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/45_Opname_45_-sje, -tje, -rk, -lk.m4a",
@@ -1091,7 +1091,7 @@
                     "duration_seconds": null,
                     "repetitions": 1,
                     "frequency": {
-                        "type": "every_other_day"
+                        "type": "every_five_days"
                     },
                     "audio": {
                         "src": "audio/46_Opname_46_leenwoorden.m4a",

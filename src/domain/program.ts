@@ -13,7 +13,7 @@ export interface ValidationResult {
   issues: ProgramIssue[];
 }
 
-const FREQUENCIES: FrequencyType[] = ['daily', 'every_other_day'];
+const FREQUENCIES: FrequencyType[] = ['daily', 'every_other_day', 'every_five_days'];
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isPosInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v > 0;

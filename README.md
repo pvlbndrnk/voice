@@ -35,9 +35,9 @@ BASE_PATH=/voice/ npm run build && BASE_PATH=/voice/ npm run preview
 The source of data is [public/program.json](public/program.json). To update the program, replace this file and deploy. The number of blocks and exercises is not fixed in code anywhere.
 
 - `id`: stable exercise identifier; it must not change between versions, because history is tied to it.
-- `number`: used for every-other-day parity, `order`: display order only.
+- `number`: determines which days non-daily exercises fall on, `order`: display order only.
 - Exactly one of `duration_seconds` / `repetitions` must be set.
-- `frequency.type`: `daily` | `every_other_day`.
+- `frequency.type`: `daily` | `every_other_day` | `every_five_days`.
 - `audio`: `{ "src": "audio/<file>.mp3", "mime_type": "audio/mpeg" }`, files go in `public/audio/`.
 
 The file is validated on load. An invalid exercise is skipped (the others keep working), and any issues are listed under "Настройки → Замечания к файлу программы". If the file is unavailable, the last saved copy is used.
@@ -60,7 +60,7 @@ src/
 
 ### Schedule
 
-`daysSinceStart` is the difference between local calendar dates, computed as integer day numbers (no millisecond difference). `daily` runs every day from the start date; `every_other_day` runs when `(daysSinceStart + number) % 2 === 1`. Days before the start date and days when an exercise isn't scheduled never count as missed. Skipping doesn't shift anything.
+`daysSinceStart` is the difference between local calendar dates, computed as integer day numbers (no millisecond difference). `daily` runs every day from the start date; `every_other_day` runs when `(daysSinceStart + number) % 2 === 1`; `every_five_days` runs when `daysSinceStart % 5 === (number - 1) % 5`, so consecutive numbers spread evenly over a five-day cycle. Days before the start date and days when an exercise isn't scheduled never count as missed. Skipping doesn't shift anything.
 
 ### IndexedDB stores
 

@@ -88,6 +88,16 @@ describe('isScheduled', () => {
     }
   });
 
+  it('runs every_five_days exercises once per five-day cycle, offset by number', () => {
+    const days = Array.from({ length: 10 }, (_, i) => addDays(START, i));
+    const row = (n: number) => days.map((d) => (isScheduled(ex('x', n, 1, 'every_five_days'), START, d) ? '✓' : '—')).join('');
+    expect(row(1)).toBe('✓————✓————');
+    expect(row(2)).toBe('—✓————✓———');
+    expect(row(5)).toBe('————✓————✓');
+    expect(row(6)).toBe(row(1));
+    expect(isScheduled(ex('x', 1, 1, 'every_five_days'), START, addDays(START, -5))).toBe(false);
+  });
+
   it('uses number, not order, for parity', () => {
     const a = ex('a', 1, 2, 'every_other_day');
     const b = ex('b', 2, 1, 'every_other_day');
@@ -139,8 +149,15 @@ describe('planForDate', () => {
     expect(ids(d2)).toContain('diction-12');
     expect(d1.map((b) => b.block.id)).toEqual(['timbre', 'articulation', 'diction', 'dutch']);
     // 2 daily timbre + 5 daily articulation + 2 daily diction + alternating ones
-    expect(ids(d1).length).toBe(2 + 1 + 5 + 2 + 6 + 25);
-    expect(ids(d2).length).toBe(2 + 1 + 5 + 2 + 5 + 24);
+    expect(ids(d1).length).toBe(2 + 1 + 5 + 2 + 6 + 10);
+    expect(ids(d2).length).toBe(2 + 1 + 5 + 2 + 5 + 10);
+
+    const dutch = real!.blocks.find((b) => b.id === 'dutch')!;
+    const cycle = Array.from({ length: 5 }, (_, i) =>
+      flattenPlan(planForDate(real!, START, addDays(START, i))).filter((x) => x.block.id === 'dutch').map((x) => x.exercise.id),
+    );
+    expect(cycle.map((c) => c.length)).toEqual([10, 10, 10, 10, 9]);
+    expect(new Set(cycle.flat()).size).toBe(dutch.exercises.length);
   });
 });
 

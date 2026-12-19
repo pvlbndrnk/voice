@@ -1,7 +1,7 @@
 /** Calendar date in the user's local time zone, formatted as YYYY-MM-DD. */
 export type DateKey = string;
 
-export type FrequencyType = 'daily' | 'every_other_day';
+export type FrequencyType = 'daily' | 'every_other_day' | 'every_five_days';
 
 export interface AudioRef {
   src: string;
