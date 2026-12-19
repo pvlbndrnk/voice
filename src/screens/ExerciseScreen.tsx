@@ -133,7 +133,7 @@ function ExerciseRunner({ date, item, plan }: RunnerProps) {
       <div className="exercise__layout">
         <article className="exercise__content">
           <p className="eyebrow">{block.name}</p>
-          <h1 className="exercise__title">{exerciseLabel(exercise)}</h1>
+          <h1 className="exercise__title">{exerciseLabel(exercise, item.position)}</h1>
           <div className="exercise__meta">
             <StatusBadge status={status} />
             {status === 'completed' && phase.kind === 'active' && <span className="muted small">Повторное выполнение не меняет итог дня</span>}

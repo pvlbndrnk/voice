@@ -118,6 +118,12 @@ describe('planForDate', () => {
     expect(day2).toEqual(['b1-1', 'b1-2', 'b2-1']);
   });
 
+  it('numbers the day\'s exercises without gaps within each block', () => {
+    const positions = (date: string) => planForDate(program, START, date).map((b) => b.items.map((p) => p.position));
+    expect(positions(START)).toEqual([[1, 2], [1]]);
+    expect(positions(addDays(START, 1))).toEqual([[1, 2], [1]]);
+  });
+
   it('works with the bundled program file', () => {
     const raw = JSON.parse(readFileSync(new URL('../../public/program.json', import.meta.url), 'utf8'));
     const { program: real, issues } = validateProgram(raw);

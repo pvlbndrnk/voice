@@ -191,8 +191,8 @@ export function programHash(program: Program): string {
   return (h >>> 0).toString(16).padStart(8, '0') + text.length.toString(16);
 }
 
-export function exerciseLabel(ex: Pick<Exercise, 'number' | 'title'>): string {
-  return ex.title ? `${ex.number}. ${ex.title}` : `Упражнение ${ex.number}`;
+export function exerciseLabel(ex: Pick<Exercise, 'title'>, position: number): string {
+  return ex.title ? `${position}. ${ex.title}` : `Упражнение ${position}`;
 }
 
 /** One-line preview; when the text starts with a shared instruction paragraph, the material after it is more telling. */

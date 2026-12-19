@@ -16,6 +16,7 @@ import type { DailyExerciseProgress, PlannedBlock, PlannedExercise } from './typ
 const item = (id: string, blockId = 'b'): PlannedExercise => ({
   block: { id: blockId, name: blockId.toUpperCase(), order: 1 },
   exercise: { id, number: 1, order: 1, title: null, text: id, duration_seconds: null, repetitions: 3, frequency: { type: 'daily' }, audio: null },
+  position: 1,
 });
 
 const D = '2026-12-18';

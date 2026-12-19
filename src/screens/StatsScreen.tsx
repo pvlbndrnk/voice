@@ -3,7 +3,7 @@ import { Icon, ProgressBar, StatusBadge } from '../components/ui';
 import * as repo from '../db/repo';
 import { daysInMonth, formatFullDate, isDateKey, makeKey, monthName, parseKey, weekdayMondayFirst } from '../domain/date';
 import { buildDayHistory, type DayHistory, type HistoryContext } from '../domain/history';
-import { exercisePreview } from '../domain/program';
+import { exerciseLabel, exercisePreview } from '../domain/program';
 import type { DailyExerciseProgress, DateKey } from '../domain/types';
 import { useApp } from '../state/AppContext';
 import { navigate } from '../state/router';
@@ -186,7 +186,7 @@ function DayDetails({ history, today }: { history: DayHistory; today: DateKey })
                     {b.items.map((it) => (
                       <li key={it.exerciseId}>
                         <span className="history-list__label">
-                          <strong>{it.title ? `${it.number}. ${it.title}` : `Упражнение ${it.number}`}</strong>
+                          <strong>{exerciseLabel(it, it.position)}</strong>
                           <span className="muted">{exercisePreview(it.text, 48)}</span>
                         </span>
                         <StatusBadge status={it.status} past={isPast} />
@@ -209,7 +209,7 @@ function DayDetails({ history, today }: { history: DayHistory; today: DateKey })
             {history.unplanned.map((it) => (
               <li key={it.exerciseId}>
                 <span className="history-list__label">
-                  <strong>{it.title ? `${it.number}. ${it.title}` : `Упражнение ${it.number}`}</strong>
+                  <strong>{exerciseLabel(it, it.position)}</strong>
                   <span className="muted">{exercisePreview(it.text, 48)}</span>
                 </span>
                 <StatusBadge status={it.status} past={isPast} />

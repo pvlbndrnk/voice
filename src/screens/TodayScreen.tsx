@@ -60,14 +60,14 @@ export function TodayScreen() {
                 </span>
               </header>
               <ul className="exercise-list">
-                {items.map(({ exercise }) => {
+                {items.map(({ exercise, position }) => {
                   const status = statusOf(todayProgress, exercise.id);
                   return (
                     <li key={exercise.id}>
                       <a className={`exercise-row exercise-row--${status}`} href={routeHref({ name: 'exercise', id: exercise.id })}>
-                        <span className="exercise-row__num">{exercise.number}</span>
+                        <span className="exercise-row__num">{position}</span>
                         <span className="exercise-row__body">
-                          <span className="exercise-row__title">{exerciseLabel(exercise)}</span>
+                          <span className="exercise-row__title">{exerciseLabel(exercise, position)}</span>
                           <span className="exercise-row__preview">{exercisePreview(exercise.text)}</span>
                         </span>
                         <span className="exercise-row__side">

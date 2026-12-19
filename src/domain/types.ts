@@ -42,6 +42,8 @@ export interface BlockMeta {
 export interface PlannedExercise {
   block: BlockMeta;
   exercise: Exercise;
+  /** 1-based position within the block on that day; shown in the UI instead of `exercise.number`. */
+  position: number;
 }
 
 export interface PlannedBlock {

@@ -23,7 +23,7 @@ export function planForDate(program: Program, programStart: DateKey, date: DateK
     const items: PlannedExercise[] = [...block.exercises]
       .sort(byOrder)
       .filter((exercise) => isScheduled(exercise, programStart, date))
-      .map((exercise) => ({ block: meta, exercise }));
+      .map((exercise, i) => ({ block: meta, exercise, position: i + 1 }));
     if (items.length > 0) result.push({ block: meta, items });
   }
   return result;

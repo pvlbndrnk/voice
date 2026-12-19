@@ -17,7 +17,7 @@ export function planForHistory(ctx: HistoryContext, date: DateKey): PlannedBlock
 
 export interface HistoryItem {
   exerciseId: string;
-  number: number;
+  position: number;
   title: string | null;
   text: string;
   status: ExerciseStatus;
@@ -45,14 +45,14 @@ export function buildDayHistory(ctx: HistoryContext, date: DateKey, progress: Ma
   const blocks = plan.map(({ block, items }) => ({
     blockId: block.id,
     name: block.name,
-    items: items.map(({ exercise }) => {
+    items: items.map(({ exercise, position }) => {
       planned.add(exercise.id);
       const rec = progress.get(exercise.id);
       // Exercises that already have a record are shown as they were when done.
       const snap = rec?.snapshot;
       return {
         exerciseId: exercise.id,
-        number: snap?.number ?? exercise.number,
+        position,
         title: snap ? snap.title : exercise.title,
         text: snap?.text ?? exercise.text,
         status: rec?.status ?? 'pending',
@@ -61,6 +61,6 @@ export function buildDayHistory(ctx: HistoryContext, date: DateKey, progress: Ma
   }));
   const unplanned = [...progress.values()]
     .filter((r) => !planned.has(r.exerciseId) && r.status !== 'pending')
-    .map((r) => ({ exerciseId: r.exerciseId, number: r.snapshot.number, title: r.snapshot.title, text: r.snapshot.text, status: r.status }));
+    .map((r, i) => ({ exerciseId: r.exerciseId, position: i + 1, title: r.snapshot.title, text: r.snapshot.text, status: r.status }));
   return { date, kind: dayKind(date, ctx.programStart, ctx.today, summary), summary, blocks, unplanned };
 }
