@@ -1,11 +1,13 @@
 import { addDays } from '../domain/date';
 import { programHash } from '../domain/program';
+import { statsDayKind } from '../domain/history';
 import { applyCompletion, applySkip, applyStart } from '../domain/progress';
+import { planForDate, revisionForDate } from '../domain/schedule';
 import type {
   AppSettings,
   DailyExerciseProgress,
   DateKey,
-  ExerciseAttempt,
+  DayStat,
   PlannedExercise,
   Program,
   ProgramRevision,
@@ -81,6 +83,7 @@ export async function initialize(loaded: Program | null, today: DateKey, now = D
 
   if (!program) throw new NoProgramError('Программа упражнений недоступна');
 
+  await finalizePastDays(today);
   await pauseRunningTimers(today);
   revisions.sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
   return { settings, revisions, program, programChanged };
@@ -112,12 +115,40 @@ export async function getProgressForDate(date: DateKey): Promise<Map<string, Dai
   return new Map(records.map((r) => [r.exerciseId, r]));
 }
 
-export async function getProgressRange(from: DateKey, to: DateKey): Promise<DailyExerciseProgress[]> {
-  return (await getDB()).getAllFromIndex('dailyProgress', 'byDate', IDBKeyRange.bound(from, to));
+export async function getDayStats(from: DateKey, to: DateKey): Promise<DayStat[]> {
+  return (await getDB()).getAll('dayStats', IDBKeyRange.bound(from, to));
 }
 
-export async function getAttemptsForDate(date: DateKey): Promise<ExerciseAttempt[]> {
-  return (await getDB()).getAllFromIndex('attempts', 'byDate', date);
+/**
+ * Reduces every day before `today` to its overall result and deletes the
+ * exercise data of those days. A result that is already saved never changes.
+ */
+export async function finalizePastDays(today: DateKey): Promise<void> {
+  const db = await getDB();
+  const tx = db.transaction(['settings', 'programRevisions', 'dailyProgress', 'sessions', 'dayStats'], 'readwrite');
+  const settings = await tx.objectStore('settings').get('app');
+  const revisions = await tx.objectStore('programRevisions').getAll();
+  if (settings && revisions.length > 0) {
+    const past = IDBKeyRange.upperBound(today, true);
+    const progressStore = tx.objectStore('dailyProgress');
+    const statsStore = tx.objectStore('dayStats');
+    const records = await progressStore.index('byDate').getAll(past);
+    const saved = new Set(await statsStore.getAllKeys());
+
+    const byDate = new Map<DateKey, Map<string, DailyExerciseProgress>>();
+    for (const r of records) {
+      if (!byDate.has(r.date)) byDate.set(r.date, new Map());
+      byDate.get(r.date)!.set(r.exerciseId, r);
+    }
+    for (let date = settings.programStartDate; date < today; date = addDays(date, 1)) {
+      if (saved.has(date)) continue;
+      const plan = planForDate(revisionForDate(revisions, date)!.program, settings.programStartDate, date);
+      await statsStore.put({ date, kind: statsDayKind(plan, byDate.get(date) ?? new Map()) });
+    }
+    for (const r of records) await progressStore.delete([r.date, r.exerciseId]);
+    await tx.objectStore('sessions').delete(past);
+  }
+  await tx.done;
 }
 
 export async function getSession(date: DateKey): Promise<WorkoutSession | undefined> {
@@ -151,23 +182,23 @@ export async function setSession(date: DateKey, patch: Partial<WorkoutSession>, 
 }
 
 /** Marks the exercise as opened: records the start time and the session's current exercise. */
-export async function openExercise(date: DateKey, item: PlannedExercise, programVersion: string, now = Date.now()) {
+export async function openExercise(date: DateKey, item: PlannedExercise, now = Date.now()) {
   const db = await getDB();
   const tx = db.transaction(['dailyProgress', 'sessions'], 'readwrite');
   const key: [string, string] = [date, item.exercise.id];
   const prev = await tx.objectStore('dailyProgress').get(key);
-  const rec = applyStart(prev, date, item, programVersion, now);
+  const rec = applyStart(prev, date, item.exercise.id, now);
   if (rec !== prev) await tx.objectStore('dailyProgress').put(rec);
   await updateSession(tx.objectStore('sessions'), date, { currentExerciseId: item.exercise.id, state: 'in_progress' }, now);
   await tx.done;
   return rec;
 }
 
-export async function saveTimer(date: DateKey, item: PlannedExercise, programVersion: string, timer: TimerState | null, now = Date.now()) {
+export async function saveTimer(date: DateKey, item: PlannedExercise, timer: TimerState | null, now = Date.now()) {
   const db = await getDB();
   const tx = db.transaction('dailyProgress', 'readwrite');
   const prev = await tx.store.get([date, item.exercise.id]);
-  const rec = applyStart(prev, date, item, programVersion, now);
+  const rec = applyStart(prev, date, item.exercise.id, now);
   await tx.store.put({ ...rec, timer, updatedAt: now });
   await tx.done;
 }
@@ -176,36 +207,24 @@ async function finishAttempt(
   kind: 'completed' | 'skipped',
   date: DateKey,
   item: PlannedExercise,
-  programVersion: string,
-  attemptStartedAt: number | null,
   now: number,
 ) {
   const db = await getDB();
-  const tx = db.transaction(['dailyProgress', 'attempts', 'sessions'], 'readwrite');
+  const tx = db.transaction(['dailyProgress', 'sessions'], 'readwrite');
   const progressStore = tx.objectStore('dailyProgress');
   const prev = await progressStore.get([date, item.exercise.id]);
   const apply = kind === 'completed' ? applyCompletion : applySkip;
-  const { record, isRepeat } = apply(prev, date, item, programVersion, now);
+  const { record, isRepeat } = apply(prev, date, item.exercise.id, now);
   await progressStore.put(record);
-  const attempt: ExerciseAttempt = {
-    date,
-    exerciseId: item.exercise.id,
-    status: kind,
-    startedAt: attemptStartedAt,
-    finishedAt: now,
-    isRepeat,
-    snapshot: record.snapshot,
-  };
-  await tx.objectStore('attempts').add(attempt);
   await updateSession(tx.objectStore('sessions'), date, { currentExerciseId: null, state: 'in_progress' }, now);
   await tx.done;
   return { record, isRepeat };
 }
 
-export function completeExercise(date: DateKey, item: PlannedExercise, programVersion: string, attemptStartedAt: number | null, now = Date.now()) {
-  return finishAttempt('completed', date, item, programVersion, attemptStartedAt, now);
+export function completeExercise(date: DateKey, item: PlannedExercise, now = Date.now()) {
+  return finishAttempt('completed', date, item, now);
 }
 
-export function skipExercise(date: DateKey, item: PlannedExercise, programVersion: string, attemptStartedAt: number | null, now = Date.now()) {
-  return finishAttempt('skipped', date, item, programVersion, attemptStartedAt, now);
+export function skipExercise(date: DateKey, item: PlannedExercise, now = Date.now()) {
+  return finishAttempt('skipped', date, item, now);
 }

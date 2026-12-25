@@ -60,16 +60,14 @@ interface RunnerProps {
 function ExerciseRunner({ date, item, plan }: RunnerProps) {
   const app = useApp();
   const { exercise, block } = item;
-  const version = app.program.program_version;
   const [record, setRecord] = useState<DailyExerciseProgress | null>(null);
   const [phase, setPhase] = useState<Phase>({ kind: 'active' });
-  const attemptStartedAt = useRef<number | null>(exercise.repetitions !== null ? Date.now() : null);
   const leaveTimer = useRef<number | undefined>(undefined);
   const busy = useRef(false);
 
   useEffect(() => {
     let alive = true;
-    void repo.openExercise(date, item, version).then((rec) => {
+    void repo.openExercise(date, item).then((rec) => {
       if (alive) setRecord(rec);
       void app.refreshToday();
     });
@@ -97,25 +95,25 @@ function ExerciseRunner({ date, item, plan }: RunnerProps) {
   const complete = useCallback(async () => {
     if (busy.current) return;
     busy.current = true;
-    const { isRepeat } = await repo.completeExercise(date, item, version, attemptStartedAt.current);
+    const { isRepeat } = await repo.completeExercise(date, item);
     navigator.vibrate?.(120);
     setPhase({ kind: 'success', repeat: isRepeat });
     await goNext(SUCCESS_DELAY_MS);
-  }, [date, item, version, goNext]);
+  }, [date, item, goNext]);
 
   const skip = useCallback(async () => {
     if (busy.current) return;
     busy.current = true;
-    await repo.skipExercise(date, item, version, attemptStartedAt.current);
+    await repo.skipExercise(date, item);
     setPhase({ kind: 'skipped' });
     await goNext(SKIP_DELAY_MS);
-  }, [date, item, version, goNext]);
+  }, [date, item, goNext]);
 
   const persistTimer = useCallback(
     (timer: TimerState) => {
-      void repo.saveTimer(date, item, version, timer);
+      void repo.saveTimer(date, item, timer);
     },
-    [date, item, version],
+    [date, item],
   );
 
   const flat = flattenPlan(plan);
@@ -150,9 +148,6 @@ function ExerciseRunner({ date, item, plan }: RunnerProps) {
               initial={record.timer}
               disabled={phase.kind !== 'active'}
               onPersist={persistTimer}
-              onFirstStart={() => {
-                attemptStartedAt.current = Date.now();
-              }}
               onFinish={complete}
             />
           )}

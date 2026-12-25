@@ -440,11 +440,6 @@ button {
   color: var(--skipped);
 }
 
-.badge--missed {
-  background: var(--none-soft);
-  color: var(--none);
-}
-
 /* Progress */
 
 .progress {
@@ -551,9 +546,7 @@ button {
 .exercise-list > li,
 .stats__layout > *,
 .exercise__layout > *,
-.day-details > *,
-.day-details__blocks > *,
-.history-block > * {
+.day-details > * {
   min-width: 0;
 }
 
@@ -1172,18 +1165,7 @@ button {
   border-radius: 50%;
 }
 
-.day-details {
-  display: grid;
-  gap: 20px;
-}
-
-.day-details__header {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.day-details__header h2 {
+.day-details h2 {
   font-size: 1.25rem;
 }
 
@@ -1203,119 +1185,6 @@ button {
 
 .kind--none-done {
   color: var(--none);
-}
-
-.day-details__percent {
-  font-size: 1.8rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.day-details__stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 0;
-}
-
-.day-details__stats div {
-  background: var(--surface-2);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-}
-
-.day-details__stats dt {
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.day-details__stats dd {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 480px) {
-  .day-details__stats {
-    grid-template-columns: repeat(3, auto);
-    gap: 6px;
-  }
-
-  .day-details__stats div {
-    padding: 10px 8px;
-  }
-
-  .day-details__stats dt {
-    font-size: clamp(0.6rem, 3.1vw, 0.78rem);
-  }
-}
-
-@media (max-width: 340px) {
-  .day-details__stats div {
-    padding: 10px 5px;
-  }
-}
-
-.day-details__blocks {
-  display: grid;
-  gap: 22px;
-}
-
-.history-block {
-  display: grid;
-  gap: 8px;
-}
-
-.history-block__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.history-block__head h3 {
-  font-size: 1rem;
-}
-
-.history-list {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-}
-
-.history-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.history-list li:last-child {
-  border-bottom: 0;
-}
-
-.history-list .badge {
-  flex: none;
-}
-
-.history-list__label {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  font-size: 0.92rem;
-}
-
-.history-list__label strong {
-  white-space: nowrap;
-}
-
-.history-list__label .muted {
-  font-size: 0.82rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* Settings */

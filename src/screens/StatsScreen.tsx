@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Icon, ProgressBar, StatusBadge } from '../components/ui';
+import { Icon } from '../components/ui';
 import * as repo from '../db/repo';
 import { daysInMonth, formatFullDate, isDateKey, makeKey, monthName, parseKey, weekdayMondayFirst } from '../domain/date';
-import { buildDayHistory, type DayHistory, type HistoryContext } from '../domain/history';
-import { exerciseLabel, exercisePreview } from '../domain/program';
-import type { DailyExerciseProgress, DateKey } from '../domain/types';
+import { statsDayKind } from '../domain/history';
+import { dayKind, type DayKind } from '../domain/progress';
+import type { CompletionKind, DateKey } from '../domain/types';
 import { useApp } from '../state/AppContext';
 import { navigate } from '../state/router';
 
 const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
-const KIND_LABEL: Record<DayHistory['kind'], string> = {
+const KIND_LABEL: Record<DayKind, string> = {
   'all-done': 'Все упражнения выполнены',
   partial: 'Выполнена часть упражнений',
   'none-done': 'Ни одного упражнения не выполнено',
@@ -24,52 +24,35 @@ export function StatsScreen({ date }: { date?: string }) {
   const selected: DateKey = date && isDateKey(date) ? date : app.today;
   const sel = parseKey(selected);
   const [view, setView] = useState({ y: sel.y, m: sel.m });
-  const [monthProgress, setMonthProgress] = useState<Map<DateKey, Map<string, DailyExerciseProgress>> | null>(null);
-
+  const [savedStats, setSavedStats] = useState<Map<DateKey, CompletionKind> | null>(null);
   useEffect(() => {
     setView({ y: sel.y, m: sel.m });
   }, [sel.y, sel.m]);
 
-  const ctx: HistoryContext = useMemo(
-    () => ({ programStart: app.settings.programStartDate, today: app.today, currentProgram: app.program, revisions: app.revisions }),
-    [app.settings.programStartDate, app.today, app.program, app.revisions],
-  );
-
   useEffect(() => {
     let alive = true;
-    const from = makeKey(view.y, view.m, 1);
-    const to = makeKey(view.y, view.m, daysInMonth(view.y, view.m));
-    void repo.getProgressRange(from, to).then((records) => {
-      if (!alive) return;
-      const byDate = new Map<DateKey, Map<string, DailyExerciseProgress>>();
-      for (const r of records) {
-        if (!byDate.has(r.date)) byDate.set(r.date, new Map());
-        byDate.get(r.date)!.set(r.exerciseId, r);
-      }
-      setMonthProgress(byDate);
-    });
+    const load = async () => {
+      // The app may have stayed open past midnight.
+      await repo.finalizePastDays(app.today);
+      const stats = await repo.getDayStats(app.settings.programStartDate, app.today);
+      if (alive) setSavedStats(new Map(stats.map((s) => [s.date, s.kind])));
+    };
+    void load();
     return () => {
       alive = false;
     };
-  }, [view.y, view.m, app.todayProgress]);
+  }, [app.settings.programStartDate, app.today]);
 
-  const days = useMemo(() => {
-    if (!monthProgress) return [];
-    const n = daysInMonth(view.y, view.m);
-    return Array.from({ length: n }, (_, i) => {
-      const key = makeKey(view.y, view.m, i + 1);
-      return buildDayHistory(ctx, key, monthProgress.get(key) ?? new Map());
-    });
-  }, [monthProgress, ctx, view.y, view.m]);
+  const todayKind = useMemo(() => statsDayKind(app.todayPlan, app.todayProgress), [app.todayPlan, app.todayProgress]);
+  const kindOf = (date: DateKey): DayKind =>
+    dayKind(date, app.settings.programStartDate, app.today, date === app.today ? todayKind : savedStats?.get(date));
 
-  const [selectedHistory, setSelectedHistory] = useState<DayHistory | null>(null);
-  useEffect(() => {
-    let alive = true;
-    void repo.getProgressForDate(selected).then((p) => alive && setSelectedHistory(buildDayHistory(ctx, selected, p)));
-    return () => {
-      alive = false;
-    };
-  }, [selected, ctx, app.todayProgress]);
+  const days = savedStats
+    ? Array.from({ length: daysInMonth(view.y, view.m) }, (_, i) => {
+        const date = makeKey(view.y, view.m, i + 1);
+        return { date, kind: kindOf(date) };
+      })
+    : [];
 
   const shift = (months: number) => {
     const total = view.y * 12 + (view.m - 1) + months;
@@ -143,81 +126,13 @@ export function StatsScreen({ date }: { date?: string }) {
           </div>
         </section>
 
-        {selectedHistory && selectedHistory.date === selected && <DayDetails history={selectedHistory} today={app.today} />}
+        {savedStats && (
+          <section className="day-details card" aria-live="polite">
+            <h2>{formatFullDate(selected)}</h2>
+            <p className={`day-details__kind kind--${kindOf(selected)}`}>{KIND_LABEL[kindOf(selected)]}</p>
+          </section>
+        )}
       </div>
     </div>
-  );
-}
-
-function DayDetails({ history, today }: { history: DayHistory; today: DateKey }) {
-  const { summary } = history;
-  const isPast = history.date < today;
-  return (
-    <section className="day-details card" aria-live="polite">
-      <header className="day-details__header">
-        <div>
-          <h2>{formatFullDate(history.date)}</h2>
-          <p className={`day-details__kind kind--${history.kind}`}>{KIND_LABEL[history.kind]}</p>
-        </div>
-        {summary.planned > 0 && <div className="day-details__percent">{summary.percent}%</div>}
-      </header>
-
-      {summary.planned > 0 && (
-        <>
-          <dl className="day-details__stats">
-            <div><dt>Запланировано</dt><dd>{summary.planned}</dd></div>
-            <div><dt>Выполнено</dt><dd className="tone-completed">{summary.completed}</dd></div>
-            <div><dt>Пропущено</dt><dd className="tone-skipped">{summary.skipped}</dd></div>
-          </dl>
-
-          <div className="day-details__blocks">
-            {history.blocks.map((b) => {
-              const bs = summary.blocks.find((x) => x.blockId === b.blockId)!;
-              return (
-                <div key={b.blockId} className="history-block">
-                  <div className="history-block__head">
-                    <h3>{b.name}</h3>
-                    <span className="muted small">
-                      {bs.completed}/{bs.planned} · {bs.percent}%
-                    </span>
-                  </div>
-                  <ProgressBar value={bs.percent} label={`Прогресс блока ${b.name}`} tone={bs.percent === 100 ? 'accent' : 'partial'} />
-                  <ul className="history-list">
-                    {b.items.map((it) => (
-                      <li key={it.exerciseId}>
-                        <span className="history-list__label">
-                          <strong>{exerciseLabel(it, it.position)}</strong>
-                          <span className="muted">{exercisePreview(it.text, 48)}</span>
-                        </span>
-                        <StatusBadge status={it.status} past={isPast} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        </>
-      )}
-
-      {history.unplanned.length > 0 && (
-        <div className="history-block">
-          <div className="history-block__head">
-            <h3>Вне расписания</h3>
-          </div>
-          <ul className="history-list">
-            {history.unplanned.map((it) => (
-              <li key={it.exerciseId}>
-                <span className="history-list__label">
-                  <strong>{exerciseLabel(it, it.position)}</strong>
-                  <span className="muted">{exercisePreview(it.text, 48)}</span>
-                </span>
-                <StatusBadge status={it.status} past={isPast} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </section>
   );
 }

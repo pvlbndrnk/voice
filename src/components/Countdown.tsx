@@ -10,7 +10,6 @@ interface Props {
   initial: TimerState | null;
   disabled?: boolean;
   onPersist: (timer: TimerState) => void;
-  onFirstStart: () => void;
   onFinish: () => void;
 }
 
@@ -50,14 +49,13 @@ function useWakeLock(active: boolean) {
  * time is always derived from `runningSince`, so throttled or suspended tabs
  * still show the right value. Progress is checkpointed to storage every second.
  */
-export function Countdown({ durationSeconds, initial, disabled, onPersist, onFirstStart, onFinish }: Props) {
+export function Countdown({ durationSeconds, initial, disabled, onPersist, onFinish }: Props) {
   const [timer, setTimer] = useState(() => initialTimer(durationSeconds, initial));
   const [now, setNow] = useState(() => Date.now());
   const timerRef = useRef(timer);
   const finishedRef = useRef(false);
-  const startedRef = useRef(initial !== null && initial.remainingMs < initial.durationMs);
-  const callbacks = useRef({ onPersist, onFinish, onFirstStart });
-  callbacks.current = { onPersist, onFinish, onFirstStart };
+  const callbacks = useRef({ onPersist, onFinish });
+  callbacks.current = { onPersist, onFinish };
 
   const update = useCallback((next: TimerState, persist = true) => {
     timerRef.current = next;
@@ -123,10 +121,6 @@ export function Countdown({ durationSeconds, initial, disabled, onPersist, onFir
     if (disabled) return;
     finishedRef.current = false;
     const base = timerRef.current.remainingMs <= 0 ? freshTimer(durationSeconds) : timerRef.current;
-    if (!startedRef.current) {
-      startedRef.current = true;
-      callbacks.current.onFirstStart();
-    }
     update(startTimer(base, Date.now()));
   };
   const pause = () => update(pauseTimer(timerRef.current, Date.now()));

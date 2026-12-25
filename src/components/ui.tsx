@@ -7,12 +7,11 @@ const STATUS_LABEL: Record<ExerciseStatus, string> = {
   skipped: 'Пропущено',
 };
 
-export function StatusBadge({ status, past = false }: { status: ExerciseStatus; past?: boolean }) {
-  const label = status === 'pending' && past ? 'Не выполнено' : STATUS_LABEL[status];
+export function StatusBadge({ status }: { status: ExerciseStatus }) {
   return (
-    <span className={`badge badge--${status}${past && status === 'pending' ? ' badge--missed' : ''}`}>
+    <span className={`badge badge--${status}`}>
       <StatusIcon status={status} />
-      {label}
+      {STATUS_LABEL[status]}
     </span>
   );
 }

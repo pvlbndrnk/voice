@@ -27,7 +27,7 @@ export function SettingsScreen() {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setMessage({ kind: 'ok', text: `Резервная копия сохранена: ${backup.dailyProgress.length} записей, ${backup.attempts.length} попыток.` });
+      setMessage({ kind: 'ok', text: `Резервная копия сохранена: дней в статистике: ${backup.dayStats.length}.` });
     } catch (e) {
       setMessage({ kind: 'error', text: `Не удалось экспортировать: ${(e as Error).message}` });
     }

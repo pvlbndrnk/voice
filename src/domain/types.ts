@@ -53,18 +53,6 @@ export interface PlannedBlock {
 
 export type ExerciseStatus = 'pending' | 'completed' | 'skipped';
 
-export interface ExerciseSnapshot {
-  blockId: string;
-  blockName: string;
-  number: number;
-  title: string | null;
-  text: string;
-  durationSeconds: number | null;
-  repetitions: number | null;
-  frequency: FrequencyType;
-  programVersion: string;
-}
-
 export interface TimerState {
   durationMs: number;
   /** Remaining time at the moment `runningSince` was recorded (or at pause). */
@@ -83,28 +71,22 @@ export interface AppSettings {
   preferences: Record<string, unknown>;
 }
 
+/** Working state of the current day; dropped once the day is over. */
 export interface DailyExerciseProgress {
   date: DateKey;
   exerciseId: string;
   status: ExerciseStatus;
   startedAt: number | null;
-  completedAt: number | null;
-  skippedAt: number | null;
   timer: TimerState | null;
-  snapshot: ExerciseSnapshot;
   updatedAt: number;
 }
 
-export interface ExerciseAttempt {
-  id?: number;
+export type CompletionKind = 'all-done' | 'partial' | 'none-done' | 'no-plan';
+
+/** Overall result of a finished day; the only thing kept about past days. */
+export interface DayStat {
   date: DateKey;
-  exerciseId: string;
-  status: 'completed' | 'skipped';
-  startedAt: number | null;
-  finishedAt: number;
-  /** The attempt did not change the day's result (exercise was already completed). */
-  isRepeat: boolean;
-  snapshot: ExerciseSnapshot;
+  kind: CompletionKind;
 }
 
 export interface WorkoutSession {

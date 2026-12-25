@@ -145,12 +145,15 @@ describe('planForDate', () => {
     expect(ids(d1)).not.toContain('timbre-04');
     expect(ids(d2)).toContain('timbre-04');
     expect(ids(d2)).not.toContain('timbre-03');
-    expect(ids(d1)).toContain('diction-13');
-    expect(ids(d2)).toContain('diction-12');
+    expect(ids(d1)).toContain('diction-12');
+    expect(ids(d2)).toContain('diction-13');
     expect(d1.map((b) => b.block.id)).toEqual(['timbre', 'articulation', 'diction', 'dutch']);
-    // 2 daily timbre + 5 daily articulation + 2 daily diction + alternating ones
-    expect(ids(d1).length).toBe(2 + 1 + 5 + 2 + 6 + 10);
-    expect(ids(d2).length).toBe(2 + 1 + 5 + 2 + 5 + 10);
+    // 3 daily timbre + 5 daily articulation + 2 daily diction + alternating ones
+    expect(ids(d1).length).toBe(3 + 1 + 5 + 2 + 9 + 10);
+    expect(ids(d2).length).toBe(3 + 1 + 5 + 2 + 8 + 10);
+    const diction = real!.blocks.find((b) => b.id === 'diction')!;
+    expect(diction.exercises.map((e) => e.number)).toEqual(diction.exercises.map((_, i) => i + 1));
+    expect(d1[0].items.map((i) => i.exercise.id)).toEqual(['timbre-01', 'timbre-02', 'timbre-05', 'timbre-03']);
 
     const dutch = real!.blocks.find((b) => b.id === 'dutch')!;
     const cycle = Array.from({ length: 5 }, (_, i) =>

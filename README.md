@@ -50,7 +50,7 @@ src/
     date.ts        calendar arithmetic on integer day numbers (immune to time zones and DST)
     schedule.ts    isScheduled / planForDate / revisionForDate
     progress.ts    status rules, timer math, day and block summaries
-    history.ts     history of any day for the statistics
+    history.ts     overall result of a day for the statistics
     program.ts     JSON validation, schema migrations, content hash
   db/              IndexedDB (idb): db.ts (schema and migrations), repo.ts, backup.ts
   state/           AppContext (program + today), hash router, PWA registration
@@ -67,14 +67,16 @@ src/
 | Store | Key | Contents |
 |---|---|---|
 | `settings` | `'app'` | program start date, program/schema version, preferences |
-| `dailyProgress` | `[date, exerciseId]` | final status for the day, start and finish times, timer state, exercise snapshot |
-| `attempts` | auto | every completion or skip attempt, including repeats (`isRepeat`) |
-| `sessions` | `date` | workout state for the day, current exercise, last save time |
+| `dailyProgress` | `[date, exerciseId]` | status and timer state of today's exercises; deleted once the day is over |
+| `dayStats` | `date` | overall result of a past day: `all-done`, `partial`, `none-done` or `no-plan` |
+| `sessions` | `date` | today's workout state, current exercise, last save time; deleted once the day is over |
 | `programRevisions` | auto | copies of the program with the date they took effect |
 
-**Program updates.** When the content of `program.json` changes (detected by hash, even without a version bump), a new revision is saved with `effectiveFrom = today`. The plan for past days is built from the revision that was in effect then. That's why frequency changes and removals only affect the future, and the statistics for past days don't change. Each progress record also keeps a snapshot of the exercise text.
+**Program updates.** When the content of `program.json` changes (detected by hash, even without a version bump), a new revision is saved with `effectiveFrom = today`. The plan for past days is built from the revision that was in effect then. That's why frequency changes and removals only affect the future, and the statistics for past days don't change.
 
-**Daily status.** The first successful completion wins. A skip after completion doesn't downgrade the status. A completion after a skip turns the status into `completed`. Repeats are saved only in `attempts`.
+**Daily status.** The first successful completion wins. A skip after completion doesn't downgrade the status. A completion after a skip turns the status into `completed`. Repeats are not saved.
+
+**Statistics.** On launch and when the statistics open, every past day is reduced to one overall result in `dayStats`, and its exercise data is deleted. A saved result never changes. Blocks listed in `STATS_EXCLUDED_BLOCKS` (`src/config.ts`), currently Dutch, are not counted; a day with only such exercises has no plan. The Today screen still counts them.
 
 **Timer.** It stores `remainingMs` and `runningSince`, and the remaining time is always computed from the timestamp (the interval only redraws the screen). While running, the state is saved every 0.5 s and when the page is hidden. On restart, a timer that was running comes back paused with the saved remainder. While the timer runs, the app asks the screen not to sleep (Wake Lock).
 
@@ -84,7 +86,7 @@ src/
 
 ### Backup
 
-"Настройки → Экспорт в JSON" saves all stores (start date, progress, attempts, sessions, program revisions). Import from such a file replaces the local data after confirmation.
+"Настройки → Экспорт в JSON" saves all stores (start date, day results, today's progress, sessions, program revisions). Import from such a file replaces the local data after confirmation.
 
 ## Issues in the source data
 

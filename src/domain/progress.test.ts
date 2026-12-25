@@ -3,6 +3,7 @@ import {
   applyCompletion,
   applySkip,
   checkpointTimer,
+  completionKind,
   dayKind,
   freshTimer,
   nextPending,
@@ -23,32 +24,25 @@ const D = '2026-12-18';
 
 describe('status transitions', () => {
   it('completion after skip becomes completed', () => {
-    const skipped = applySkip(undefined, D, item('a'), '1', 100).record;
+    const skipped = applySkip(undefined, D, 'a', 100).record;
     expect(skipped.status).toBe('skipped');
-    const done = applyCompletion(skipped, D, item('a'), '1', 200);
+    const done = applyCompletion(skipped, D, 'a', 200);
     expect(done.record.status).toBe('completed');
     expect(done.isRepeat).toBe(false);
-    expect(done.record.completedAt).toBe(200);
   });
 
   it('repeat completion keeps the first result', () => {
-    const first = applyCompletion(undefined, D, item('a'), '1', 100).record;
-    const again = applyCompletion(first, D, item('a'), '1', 500);
+    const first = applyCompletion(undefined, D, 'a', 100).record;
+    const again = applyCompletion(first, D, 'a', 500);
     expect(again.isRepeat).toBe(true);
-    expect(again.record.completedAt).toBe(100);
     expect(again.record.status).toBe('completed');
   });
 
   it('skip never downgrades a completed exercise', () => {
-    const first = applyCompletion(undefined, D, item('a'), '1', 100).record;
-    const skipped = applySkip(first, D, item('a'), '1', 300);
+    const first = applyCompletion(undefined, D, 'a', 100).record;
+    const skipped = applySkip(first, D, 'a', 300);
     expect(skipped.record.status).toBe('completed');
     expect(skipped.isRepeat).toBe(true);
-  });
-
-  it('stores a snapshot of the exercise', () => {
-    const rec = applyCompletion(undefined, D, item('a'), '1.2.3', 1).record;
-    expect(rec.snapshot).toMatchObject({ blockName: 'B', text: 'a', number: 1, programVersion: '1.2.3' });
   });
 });
 
@@ -91,7 +85,8 @@ describe('navigation and summaries', () => {
   });
 
   it('classifies calendar days', () => {
-    const c = (planned: number, completed: number) => ({ planned, completed, skipped: 0, pending: 0, percent: 0 });
+    const c = (planned: number, completed: number) =>
+      completionKind({ planned, completed, skipped: 0, pending: 0, percent: 0 });
     expect(dayKind('2026-12-01', '2026-12-10', '2026-12-18', c(3, 3))).toBe('before-start');
     expect(dayKind('2026-12-19', '2026-12-10', '2026-12-18', c(3, 0))).toBe('future');
     expect(dayKind('2026-12-12', '2026-12-10', '2026-12-18', c(0, 0))).toBe('no-plan');

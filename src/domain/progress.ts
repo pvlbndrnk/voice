@@ -1,40 +1,22 @@
 import { daysBetween } from './date';
 import { flattenPlan } from './schedule';
 import type {
+  CompletionKind,
   DailyExerciseProgress,
   DateKey,
-  ExerciseSnapshot,
   ExerciseStatus,
   PlannedBlock,
   PlannedExercise,
   TimerState,
 } from './types';
 
-export function makeSnapshot(item: PlannedExercise, programVersion: string): ExerciseSnapshot {
-  const { block, exercise } = item;
-  return {
-    blockId: block.id,
-    blockName: block.name,
-    number: exercise.number,
-    title: exercise.title,
-    text: exercise.text,
-    durationSeconds: exercise.duration_seconds,
-    repetitions: exercise.repetitions,
-    frequency: exercise.frequency.type,
-    programVersion,
-  };
-}
-
-function base(date: DateKey, item: PlannedExercise, programVersion: string, now: number): DailyExerciseProgress {
+function base(date: DateKey, exerciseId: string, now: number): DailyExerciseProgress {
   return {
     date,
-    exerciseId: item.exercise.id,
+    exerciseId,
     status: 'pending',
     startedAt: null,
-    completedAt: null,
-    skippedAt: null,
     timer: null,
-    snapshot: makeSnapshot(item, programVersion),
     updatedAt: now,
   };
 }
@@ -43,11 +25,10 @@ function base(date: DateKey, item: PlannedExercise, programVersion: string, now:
 export function applyCompletion(
   prev: DailyExerciseProgress | undefined,
   date: DateKey,
-  item: PlannedExercise,
-  programVersion: string,
+  exerciseId: string,
   now: number,
 ): { record: DailyExerciseProgress; isRepeat: boolean } {
-  const current = prev ?? base(date, item, programVersion, now);
+  const current = prev ?? base(date, exerciseId, now);
   const isRepeat = current.status === 'completed';
   if (isRepeat) {
     return { record: { ...current, timer: null, updatedAt: now }, isRepeat };
@@ -57,9 +38,7 @@ export function applyCompletion(
       ...current,
       status: 'completed',
       startedAt: current.startedAt ?? now,
-      completedAt: now,
       timer: null,
-      snapshot: makeSnapshot(item, programVersion),
       updatedAt: now,
     },
     isRepeat,
@@ -70,11 +49,10 @@ export function applyCompletion(
 export function applySkip(
   prev: DailyExerciseProgress | undefined,
   date: DateKey,
-  item: PlannedExercise,
-  programVersion: string,
+  exerciseId: string,
   now: number,
 ): { record: DailyExerciseProgress; isRepeat: boolean } {
-  const current = prev ?? base(date, item, programVersion, now);
+  const current = prev ?? base(date, exerciseId, now);
   if (current.status === 'completed') {
     return { record: { ...current, timer: null, updatedAt: now }, isRepeat: true };
   }
@@ -82,9 +60,7 @@ export function applySkip(
     record: {
       ...current,
       status: 'skipped',
-      skippedAt: now,
       timer: null,
-      snapshot: makeSnapshot(item, programVersion),
       updatedAt: now,
     },
     isRepeat: false,
@@ -94,11 +70,10 @@ export function applySkip(
 export function applyStart(
   prev: DailyExerciseProgress | undefined,
   date: DateKey,
-  item: PlannedExercise,
-  programVersion: string,
+  exerciseId: string,
   now: number,
 ): DailyExerciseProgress {
-  const current = prev ?? base(date, item, programVersion, now);
+  const current = prev ?? base(date, exerciseId, now);
   if (current.startedAt !== null) return current;
   return { ...current, startedAt: now, updatedAt: now };
 }
@@ -187,13 +162,16 @@ export function summarizeDay(plan: PlannedBlock[], progress: Map<string, DailyEx
   };
 }
 
-export type DayKind = 'before-start' | 'future' | 'no-plan' | 'all-done' | 'partial' | 'none-done';
+export function completionKind(counts: Counts): CompletionKind {
+  if (counts.planned === 0) return 'no-plan';
+  if (counts.completed >= counts.planned) return 'all-done';
+  return counts.completed > 0 ? 'partial' : 'none-done';
+}
 
-export function dayKind(date: DateKey, programStart: DateKey, today: DateKey, summary: Counts | null): DayKind {
+export type DayKind = 'before-start' | 'future' | CompletionKind;
+
+export function dayKind(date: DateKey, programStart: DateKey, today: DateKey, completion: CompletionKind | undefined): DayKind {
   if (daysBetween(programStart, date) < 0) return 'before-start';
   if (date > today) return 'future';
-  if (!summary || summary.planned === 0) return 'no-plan';
-  if (summary.completed >= summary.planned) return 'all-done';
-  if (summary.completed > 0) return 'partial';
-  return 'none-done';
+  return completion ?? 'no-plan';
 }
